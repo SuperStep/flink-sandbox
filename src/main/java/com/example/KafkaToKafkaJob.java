@@ -22,7 +22,7 @@ public class KafkaToKafkaJob {
 
         // Настройка Kafka источника для чтения из flink-input-topic-1
         KafkaSource<String> source = KafkaSource.<String>builder()
-                .setBootstrapServers("kafka-broker-1:29092,kafka-broker-2:29093")
+                .setBootstrapServers("kafka-broker-1:29092")
                 .setTopics("flink-input-topic-1")
                 .setGroupId("flink-kafka-consumer-group")
                 .setStartingOffsets(OffsetsInitializer.earliest())
@@ -34,7 +34,7 @@ public class KafkaToKafkaJob {
 
         // Настройка Kafka приемника для записи в flink-input-topic-2
         KafkaSink<String> sink = KafkaSink.<String>builder()
-                .setBootstrapServers("kafka-broker-1:29092,kafka-broker-2:29093")
+                .setBootstrapServers("kafka-broker-2:29093")
                 .setRecordSerializer(KafkaRecordSerializationSchema.builder()
                         .setTopic("flink-input-topic-2")
                         .setValueSerializationSchema(new SimpleStringSchema())
